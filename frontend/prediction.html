@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Churn Prediction | Churn Analytics</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">Churn<span>Analytics</span></div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="prediction.html" class="active">Prediction</a>
+        <a href="about.html">About</a>
+    </nav>
+</header>
+
+<main class="prediction-page">
+
+    <div class="page-heading">
+        <div>
+            <h1>Customer Churn Prediction</h1>
+            <p>Enter customer information to predict churn probability.</p>
+        </div>
+    </div>
+
+    <form id="predictionForm">
+
+        <section class="form-section">
+            <h3>Personal Information</h3>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Gender</label>
+                    <select name="gender" required>
+                        <option value="Female">Female</option>
+                        <option value="Male">Male</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Senior Citizen</label>
+                    <select name="SeniorCitizen" required>
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Partner</label>
+                    <select name="Partner">
+                        <option>Yes</option>
+                        <option>No</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Dependents</label>
+                    <select name="Dependents">
+                        <option>Yes</option>
+                        <option>No</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h3>Customer Services</h3>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Tenure (Months)</label>
+                    <input type="number" name="tenure" min="0" max="100" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Service</label>
+                    <select name="PhoneService">
+                        <option>Yes</option>
+                        <option>No</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Multiple Lines</label>
+                    <select name="MultipleLines">
+                        <option>No</option>
+                        <option>Yes</option>
+                        <option>No phone service</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Internet Service</label>
+                    <select name="InternetService">
+                        <option>DSL</option>
+                        <option>Fiber optic</option>
+                        <option>No</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Online Security</label>
+                    <select name="OnlineSecurity">
+                        <option>No</option>
+                        <option>Yes</option>
+                        <option>No internet service</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Online Backup</label>
+                    <select name="OnlineBackup">
+                        <option>No</option>
+                        <option>Yes</option>
+                        <option>No internet service</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Device Protection</label>
+                    <select name="DeviceProtection">
+                        <option>No</option>
+                        <option>Yes</option>
+                        <option>No internet service</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Tech Support</label>
+                    <select name="TechSupport">
+                        <option>No</option>
+                        <option>Yes</option>
+                        <option>No internet service</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Streaming TV</label>
+                    <select name="StreamingTV">
+                        <option>No</option>
+                        <option>Yes</option>
+                        <option>No internet service</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Streaming Movies</label>
+                    <select name="StreamingMovies">
+                        <option>No</option>
+                        <option>Yes</option>
+                        <option>No internet service</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h3>Billing Information</h3>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Contract</label>
+                    <select name="Contract">
+                        <option>Month-to-month</option>
+                        <option>One year</option>
+                        <option>Two year</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Paperless Billing</label>
+                    <select name="PaperlessBilling">
+                        <option>Yes</option>
+                        <option>No</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <select name="PaymentMethod">
+                        <option>Electronic check</option>
+                        <option>Mailed check</option>
+                        <option>Bank transfer (automatic)</option>
+                        <option>Credit card (automatic)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Monthly Charges ($)</label>
+                    <input type="number" name="MonthlyCharges" step="0.01" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Total Charges ($)</label>
+                    <input type="number" name="TotalCharges" step="0.01" min="0" required>
+                </div>
+            </div>
+        </section>
+
+        <button type="submit" class="btn primary predict-btn">
+            Predict Customer Churn
+        </button>
+
+        <div id="predictionResult" class="result-box" hidden></div>
+
+    </form>
+</main>
+
+<footer>
+    <p>© 2026 Churn Analytics | Machine Learning Project</p>
+</footer>
+
+<script src="js/prediction.js"></script>
+</body>
+</html>

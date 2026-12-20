@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Churn Analytics</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">Churn<span>Analytics</span></div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <a href="prediction.html">Prediction</a>
+        <a href="about.html">About</a>
+    </nav>
+</header>
+
+<main class="dashboard">
+    <div class="page-heading">
+        <div>
+            <h1>Customer Dashboard</h1>
+            <p>Overview of customer behavior and churn analysis</p>
+        </div>
+        <span class="dashboard-tag">ML Analytics</span>
+    </div>
+
+    <section class="kpi-container">
+        <div class="kpi-card">
+            <p>Total Customers</p>
+            <h2 id="totalCustomers">7,043</h2>
+            <small>Customer records</small>
+        </div>
+
+        <div class="kpi-card">
+            <p>Churned Customers</p>
+            <h2 id="churnedCustomers">1,869</h2>
+            <small>Customers who left</small>
+        </div>
+
+        <div class="kpi-card">
+            <p>Active Customers</p>
+            <h2 id="activeCustomers">5,174</h2>
+            <small>Customers retained</small>
+        </div>
+
+        <div class="kpi-card">
+            <p>Churn Rate</p>
+            <h2 id="churnRate">26.54%</h2>
+            <small>Overall churn percentage</small>
+        </div>
+    </section>
+
+    <section class="chart-container">
+        <div class="chart-card">
+            <h3>Customer Churn Distribution</h3>
+            <canvas id="churnChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h3>Contract Type Analysis</h3>
+            <canvas id="contractChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h3>Monthly Charges Analysis</h3>
+            <canvas id="chargesChart"></canvas>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 Churn Analytics | Machine Learning Project</p>
+</footer>
+
+<script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Telco Customer Churn Prediction Using Machine Learning
 
 ## 1. Project Overview
@@ -121,3 +122,7 @@ This project demonstrates the application of supervised Machine Learning techniq
 **Learning Type:** Supervised Learning
 
 **Problem Type:** Binary Classification
+=======
+# Telco-Customer-Churn-Prediction
+Machine Learning based Telco Customer Churn Prediction using Python, Scikit-learn, FastAPI, HTML, CSS and JavaScript.
+>>>>>>> 6e097da62854a151ed0f0cb7a4d8cb97976a500e

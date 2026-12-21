@@ -271,6 +271,8 @@ footer {
     color: #94a3b8;
 }
 
+
+
 .chart-container {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -286,22 +288,16 @@ footer {
 }
 
 .chart-card h3 {
-    margin-bottom: 25px;
+    margin-bottom: 20px;
     font-size: 17px;
 }
 
 .chart-card canvas {
-    max-height: 280px;
-}
-
-@media (max-width: 900px) {
-    .kpi-container {
-        grid-template-columns: repeat(2, 1fr);
-    }
+    width: 100% !important;
+    height: 280px !important;
 }
 
 @media (max-width: 600px) {
-    .kpi-container,
     .chart-container {
         grid-template-columns: 1fr;
     }

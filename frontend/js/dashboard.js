@@ -1,12 +1,16 @@
 
-// 1. Customer Churn Distribution
-const churnCanvas = document.getElementById("churnChart");
+document.addEventListener("DOMContentLoaded", function () {
 
-if (churnCanvas) {
-    new Chart(churnCanvas, {
+    if (typeof Chart === "undefined") {
+        console.error("Chart.js library is not loaded!");
+        return;
+    }
+
+    // Customer Churn Distribution
+    new Chart(document.getElementById("churnChart"), {
         type: "doughnut",
         data: {
-            labels: ["Active Customers", "Churned Customers"],
+            labels: ["Stayed", "Churned"],
             datasets: [{
                 data: [5174, 1869],
                 backgroundColor: ["#36A2EB", "#FF6384"]
@@ -17,21 +21,24 @@ if (churnCanvas) {
             maintainAspectRatio: false
         }
     });
-}
 
-// 2. Contract Type Analysis
-const contractCanvas = document.getElementById("contractChart");
-
-if (contractCanvas) {
-    new Chart(contractCanvas, {
+    // Contract Type Analysis
+    new Chart(document.getElementById("contractChart"), {
         type: "bar",
         data: {
             labels: ["Month-to-month", "One year", "Two year"],
-            datasets: [{
-                label: "Number of Customers",
-                data: [3875, 1473, 1695],
-                backgroundColor: ["#36A2EB", "#9966FF", "#FFCE56"]
-            }]
+            datasets: [
+                {
+                    label: "Stayed",
+                    data: [2220, 1307, 1647],
+                    backgroundColor: "#36A2EB"
+                },
+                {
+                    label: "Churned",
+                    data: [1655, 166, 48],
+                    backgroundColor: "#FF6384"
+                }
+            ]
         },
         options: {
             responsive: true,
@@ -43,20 +50,16 @@ if (contractCanvas) {
             }
         }
     });
-}
 
-// 3. Monthly Charges Analysis
-const chargesCanvas = document.getElementById("chargesChart");
-
-if (chargesCanvas) {
-    new Chart(chargesCanvas, {
+    // Monthly Charges Analysis
+    new Chart(document.getElementById("chargesChart"), {
         type: "bar",
         data: {
-            labels: ["Low Charges", "Medium Charges", "High Charges"],
+            labels: ["Stayed", "Churned"],
             datasets: [{
-                label: "Illustrative Monthly Charge Values ($)",
-                data: [25, 65, 100],
-                backgroundColor: ["#4BC0C0", "#FF9F40", "#FF6384"]
+                label: "Average Monthly Charges ($)",
+                data: [61.27, 74.44],
+                backgroundColor: ["#36A2EB", "#FF6384"]
             }]
         },
         options: {
@@ -69,4 +72,5 @@ if (chargesCanvas) {
             }
         }
     });
-}
+
+});
